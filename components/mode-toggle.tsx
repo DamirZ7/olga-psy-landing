@@ -1,40 +1,28 @@
-"use client";
+'use client';
+import { useTheme } from 'next-themes';
+import { SunMoon } from 'lucide-react';
+import { useSyncExternalStore } from 'react';
 
-import * as React from "react";
-import { Moon, Sun } from "lucide-react";
-import { useTheme } from "next-themes";
-
-import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-
+const subscribe = () => () => {};
 export function ModeToggle() {
-  const { setTheme } = useTheme();
-
+  const { theme, setTheme } = useTheme();
+  const mounted = useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" aria-label="Сменить тему">
-          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Сменить тему</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Светлая
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Тёмная
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          Системная
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <label className="mode">
+      <SunMoon size={19} aria-hidden="true" />
+      <select
+        aria-label="Сменить тему"
+        value={mounted ? theme : 'light'}
+        onChange={(e) => setTheme(e.target.value)}
+      >
+        <option value="light">Светлая</option>
+        <option value="dark">Тёмная</option>
+        <option value="system">Системная</option>
+      </select>
+    </label>
   );
 }

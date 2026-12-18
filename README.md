@@ -1,90 +1,38 @@
-# Psychologist Landing Page
+# Ольга Жалтырова — психолог-консультант
 
-Адаптивный лендинг-сайт частного психолога на Next.js 14 с Tailwind CSS и Shadcn UI.
+Сайт на Next.js 16 и React 19. Главная страница, темы консультаций, блог и форма записи используют App Router. Обработчик формы находится в `pages/api/contact.ts`.
 
-## Особенности
+## Локальный запуск
 
-- Современный стэк: Next.js 14 (App Router), TypeScript, Tailwind CSS
-- Компонентная библиотека Shadcn UI с кастомизированной темой
-- Адаптивный дизайн для всех размеров экранов
-- Анимации с использованием Framer Motion
-- Темная/светлая тема с поддержкой системных настроек
-- Встроенная интеграция с Calendly для записи на консультации
-- SEO-оптимизация
-- Доступность (a11y) соответствует стандартам WCAG
-
-## Установка
+Нужен Node.js 20.9 или новее.
 
 ```bash
-# Клонирование репозитория
-git clone https://github.com/yourusername/psychologist-landing-page.git
-cd psychologist-landing-page
-
-# Установка зависимостей
-npm install
-
-# Запуск режима разработки
+npm ci
 npm run dev
 ```
 
-## Структура проекта
+Для отправки писем задайте `RESEND_API_KEY` в `.env.local` и в настройках проекта на Vercel. Проверьте, что аккаунт Resend разрешает отправку с указанного в обработчике адреса на адрес получателя. Ключ не нужен для просмотра страниц и запуска тестов.
 
-```
-├── app/                      # App Router (Next.js 14)
-│   ├── blog/                 # Страница блога
-│   ├── contact/              # Страница контактов
-│   ├── services/             # Страницы услуг
-│   │   └── [slug]/           # Динамический роут для деталей услуг
-│   ├── fonts.ts              # Конфигурация шрифтов
-│   ├── globals.css           # Глобальные стили
-│   ├── layout.tsx            # Корневой layout
-│   └── page.tsx              # Главная страница
-├── components/               # React компоненты
-│   ├── layout/               # Компоненты макета (header, footer)
-│   ├── sections/             # Секции лендинга
-│   ├── ui/                   # UI компоненты (shadcn/ui)
-│   ├── calendly-embed.tsx    # Компонент для встраивания Calendly
-│   ├── mode-toggle.tsx       # Переключатель темы
-│   └── theme-provider.tsx    # Провайдер темы
-├── lib/                      # Вспомогательные функции
-│   └── utils.ts              # Утилиты
-├── public/                   # Статические файлы
-```
+Для подключения аналитики используются `NEXT_PUBLIC_GA_MEASUREMENT_ID` и `NEXT_PUBLIC_YANDEX_METRICA_ID`.
 
-## Кастомизация
+## Где менять содержимое
 
-### Изменение цветовой схемы
+- Секции главной страницы находятся в `components/sections`.
+- Статьи хранятся в `app/blog/data.ts`, темы консультаций — в `app/services/data.ts`. Из этих же данных строится карта сайта.
+- В `lib/contact.ts` собраны телефон, почта, ссылки на мессенджеры и канал. Адрес почты также используется для доставки заявок.
+- В `app/globals.css` находятся цвета, типографика, стили страниц и обе темы. Шрифты Lora, Manrope и Caveat подключены через Fontsource в `app/layout.tsx`.
+- Иллюстрации лежат в `public/images`. В файлах `journal.webp` и `stories.webp` по три иллюстрации. Поле `art` выбирает нужный фрагмент через CSS.
 
-Цветовая схема настроена в `tailwind.config.ts` и `app/globals.css`. Основные цвета:
-
-- `mint`: #DFF1F0
-- `ivory`: #FDF9F5
-- `soft-blue`: #A0B7FF
-
-
-### Интеграция с Calendly
-
-Для изменения ссылки на календарь:
-
-1. Откройте файл `app/contact/page.tsx`
-2. Найдите компонент `<CalendlyEmbed />`
-3. Замените URL на ваш персональный URL Calendly
-
-```tsx
-<CalendlyEmbed url="https://calendly.com/your-username/meeting-name" />
-```
-
-## Деплой
-
-Проект настроен для работы с Vercel:
+## Проверка и запуск сборки
 
 ```bash
-# Сборка для production
+npm run lint
+npm test -- --runInBand
 npm run build
-
-# Локальный предпросмотр production-сборки
 npm run start
 ```
+
+Тесты формы используют имитацию Resend и не отправляют писем.
 
 ## Лицензия
 

@@ -1,6 +1,10 @@
 import { reducer } from '../hooks/use-toast';
 
 describe('toast reducer', () => {
+  afterEach(() => {
+    jest.useRealTimers();
+  });
+
   it('adds a toast', () => {
     const initial = { toasts: [] };
     const state = reducer(initial, {
@@ -21,12 +25,14 @@ describe('toast reducer', () => {
   });
 
   it('dismisses a toast', () => {
+    jest.useFakeTimers();
     const initial = { toasts: [{ id: '1', title: 'Hi', open: true }] };
     const state = reducer(initial, {
       type: 'DISMISS_TOAST',
       toastId: '1',
     });
     expect(state.toasts[0].open).toBe(false);
+    jest.runOnlyPendingTimers();
   });
 
   it('removes a toast', () => {

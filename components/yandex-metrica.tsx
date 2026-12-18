@@ -24,6 +24,7 @@ export default function YandexMetrica() {
       </Script>
       <noscript>
         <div>
+          {/* eslint-disable-next-line @next/next/no-img-element -- External tracking pixel for browsers without JavaScript. */}
           <img
             src={`https://mc.yandex.ru/watch/${process.env.NEXT_PUBLIC_YANDEX_METRICA_ID}`}
             style={{ position: 'absolute', left: '-9999px' }}

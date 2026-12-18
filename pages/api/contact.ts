@@ -1,36 +1,36 @@
 import type { NextApiRequest, NextApiResponse } from 'next';
 import { Resend } from 'resend';
+import { z } from 'zod';
+import { contact } from '../../lib/contact';
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+const submission = z.object({
+  name: z.string().trim().min(1),
+  email: z.string().trim().email(),
+  phone: z.string().trim().optional(),
+  message: z.string().trim().min(1),
+});
 
 export default async function handler(req: NextApiRequest, res: NextApiResponse) {
   if (req.method !== 'POST') {
+    res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed' });
   }
-
-  const { name, email, phone, message } = req.body;
-
-  if (!name || !email || !message) {
-    return res.status(400).json({ error: 'Missing required fields' });
-  }
-
+  const parsed = submission.safeParse(req.body);
+  if (!parsed.success)
+    return res.status(400).json({ error: 'Проверьте имя, адрес почты и сообщение.' });
+  const { name, email, phone, message } = parsed.data;
   try {
-    await resend.emails.send({
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const result = await resend.emails.send({
       from: 'Contact Form <onboarding@resend.dev>',
-      to: 'olga_zhaltyrova@mail.ru',
-      subject: 'Новое сообщение с контактной формы',
+      to: contact.email,
+      subject: 'Новое сообщение с сайта',
       replyTo: email,
-      html: `
-        <h2>Новое сообщение с сайта</h2>
-        <p><strong>Имя:</strong> ${name}</p>
-        <p><strong>Email:</strong> ${email}</p>
-        <p><strong>Телефон:</strong> ${phone || '-'}</p>
-        <p><strong>Сообщение:</strong></p>
-        <p>${message}</p>
-      `,
+      text: [`Имя: ${name}`, `Email: ${email}`, `Телефон: ${phone || '-'}`, '', message].join('\n'),
     });
+    if (result.error) return res.status(502).json({ error: 'Ошибка отправки письма' });
     return res.status(200).json({ success: true });
-  } catch (error) {
+  } catch {
     return res.status(500).json({ error: 'Ошибка отправки письма' });
   }
-} 
+}
