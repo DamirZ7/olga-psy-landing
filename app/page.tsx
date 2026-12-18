@@ -6,16 +6,14 @@ import { QuoteSection } from '@/components/sections/quote-section';
 import { BlogPreviewSection } from '@/components/sections/blog-preview-section';
 import { FaqSection } from '@/components/sections/faq-section';
 import { Footer } from '@/components/layout/footer';
-import { pageMetadata } from '@/lib/metadata';
-export const metadata = pageMetadata(
-  '/',
-  'Ольга Жалтырова — психолог-консультант',
-  'Индивидуальные консультации о семье, отношениях и переменах. Узнайте, как проходит встреча, и задайте Ольге свой вопрос.',
-);
+import StructuredData from '@/components/structured-data';
+import { pages, pageMetadata } from '@/lib/metadata';
+export const metadata = pageMetadata(pages.home);
 export default function Home() {
   return (
     <>
       <main>
+        <StructuredData page={pages.home} />
         <HeroSection />
         {/* Keep links to previous homepage sections working. */}
         <div id="about">

@@ -1256,3 +1256,39 @@ blockquote {
     width: 27px;
   }
 }
+
+/* Keep editorial links recognizable in either theme. */
+.prose p a,
+.inline-link,
+.byline a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose p a:hover,
+.inline-link:hover {
+  color: var(--poppy);
+}
+.prose p + h2,
+.prose h1 + h2 {
+  margin-top: 1.6em;
+}
+.page-intro.prose {
+  margin-top: 0;
+  overflow-wrap: anywhere;
+}
+.page-intro.prose h1 {
+  font-size: clamp(27px, 6.5vw, 62px);
+}
+.page-intro.about h1 {
+  font-size: clamp(36px, 4.1vw, 68px);
+}
+@media (min-width: 721px) {
+  .profile-approach h2 {
+    font-size: min(3.9vw, 60px);
+  }
+}
+.booking .form-note {
+  font-size: 0.86em;
+  margin-top: 1.4em;
+}

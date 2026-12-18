@@ -1,15 +1,10 @@
 import type { MetadataRoute } from 'next';
-import { site } from '@/lib/metadata';
 import { blogPosts } from './blog/data';
 import { services } from './services/data';
+import { articlePage, pages, servicePage, site } from '@/lib/metadata';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return [
-    '',
-    '/services',
-    ...services.map((s) => '/services/' + s.slug),
-    '/blog',
-    ...blogPosts.map((p) => '/blog/' + p.slug),
-    '/contact',
-  ].map((path) => ({ url: site + path }));
+  return [...Object.values(pages), ...services.map(servicePage), ...blogPosts.map(articlePage)].map(
+    ({ path }) => ({ url: new URL(path, site).href }),
+  );
 }

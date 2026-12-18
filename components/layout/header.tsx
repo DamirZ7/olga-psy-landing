@@ -13,10 +13,10 @@ const homeLinks = [
   ['#faq', 'Вопросы'],
 ];
 const pageLinks = [
-  ['/#olga', 'Обо мне'],
+  ['/about', 'Обо мне'],
   ['/services', 'Консультации'],
   ['/blog', 'Блог'],
-  ['/#faq', 'Вопросы'],
+  ['/faq', 'Вопросы'],
 ];
 
 export function Header({ home = false }: { home?: boolean }) {

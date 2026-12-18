@@ -1,13 +1,18 @@
 import Image from 'next/image';
 import { Poppy } from '@/components/poppy';
 import { ArrowDown } from 'lucide-react';
+export function Portrait() {
+  return (
+    <figure className="portrait">
+      <Image src="/images/logo_3.jpg" width={853} height={1280} alt="Ольга Жалтырова" />
+      <Poppy className="flower" />
+    </figure>
+  );
+}
 export function AboutSection() {
   return (
     <section id="olga" className="block-section about wrap split">
-      <figure className="portrait">
-        <Image src="/images/logo_3.jpg" width={853} height={1280} alt="Ольга Жалтырова" />
-        <Poppy className="flower" />
-      </figure>
+      <Portrait />
       <div>
         <span className="hand">Всех приветствую!</span>
         <h2>Я Ольга Жалтырова</h2>

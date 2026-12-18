@@ -3,16 +3,16 @@ import Link from 'next/link';
 import { InnerPage } from '@/components/layout/inner-page';
 import { ProcessSection } from '@/components/sections/process-section';
 import { services } from './data';
-import { pageMetadata } from '@/lib/metadata';
+import { pages, pageMetadata } from '@/lib/metadata';
 
 const title = 'С чем можно прийти ко мне';
 const description =
   'Не обязательно знать, как назвать то, что с вами происходит. Вот несколько ситуаций, с которых можно начать разговор.';
-export const metadata = pageMetadata('/services', 'Консультации психолога', description);
+export const metadata = pageMetadata(pages.services);
 
 export default function ServicesPage() {
   return (
-    <InnerPage>
+    <InnerPage page={pages.services}>
       <div className="wrap page-intro">
         <h1>{title}</h1>
         <p>{description}</p>

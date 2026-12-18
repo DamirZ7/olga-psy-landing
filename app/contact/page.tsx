@@ -1,15 +1,16 @@
 import { InnerPage } from '@/components/layout/inner-page';
 import { ContactLinks } from '@/components/contact-links';
-import { pageMetadata } from '@/lib/metadata';
+import { pages, pageMetadata } from '@/lib/metadata';
 import { ContactForm } from './contact-form';
+import Link from 'next/link';
 
 const description =
   'Напишите мне в удобном мессенджере или оставьте сообщение на сайте. Обсудим ваш вопрос, формат, стоимость и время встречи.';
-export const metadata = pageMetadata('/contact', 'Контакты и запись', description);
+export const metadata = pageMetadata(pages.contact);
 
 export default function ContactPage() {
   return (
-    <InnerPage showCta={false}>
+    <InnerPage page={pages.contact} showCta={false}>
       <div className="wrap page-intro">
         <h1>Давайте поговорим</h1>
         <p>{description}</p>
@@ -24,6 +25,15 @@ export default function ContactPage() {
             <p>
               Можно просто написать «Здравствуйте, Ольга, я хочу на консультацию». Я отвечу вам по
               электронной почте.
+            </p>
+            <p className="form-note">
+              <Link className="inline-link" href="/terms">
+                Условия записи
+              </Link>
+              {' · '}
+              <Link className="inline-link" href="/privacy-policy">
+                Конфиденциальность
+              </Link>
             </p>
           </div>
           <ContactForm />

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { InnerPage } from '@/components/layout/inner-page';
+import type { Page } from '@/lib/metadata';
 
 type Entry = { slug: string; title: string; excerpt: string; art: string };
 type ReadingProps = {
@@ -8,13 +9,14 @@ type ReadingProps = {
   entry: Entry;
   next: Entry;
   children: React.ReactNode;
-  byline?: string;
+  byline?: React.ReactNode;
+  page: Page;
 };
 
-export function Reading({ section, entry, next, children, byline }: ReadingProps) {
+export function Reading({ section, entry, next, children, byline, page }: ReadingProps) {
   const blog = section === 'blog';
   return (
-    <InnerPage>
+    <InnerPage page={page}>
       <article className="wrap reading">
         <Link className="back" href={'/' + section}>
           <ArrowLeft size={19} />

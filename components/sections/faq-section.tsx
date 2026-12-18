@@ -1,4 +1,7 @@
-export function FaqSection() {
+import { questions } from '@/lib/faq';
+
+export function FaqSection({ expandedList = false }: { expandedList?: boolean }) {
+  const items = expandedList ? questions : questions.slice(0, 4);
   return (
     <section className="block-section faq wrap" id="faq">
       <div className="split">
@@ -6,35 +9,12 @@ export function FaqSection() {
           <h2>Ваши вопросы</h2>
         </div>
         <div>
-          <details>
-            <summary>Нужно ли готовиться к первой встрече?</summary>
-            <p>
-              Можно прийти без заранее подготовленного рассказа. Если не знаете, с чего начать, я
-              помогу вопросами.
-            </p>
-          </details>
-          <details>
-            <summary>Какие методы вы используете?</summary>
-            <p>
-              Я использую полимодальный подход. Например, мы можем разобрать конкретный разговор или
-              с помощью расстановочных техник посмотреть на отношения в семье. Вместе решим, что вам
-              ближе. Отдельно я практикую «терапию души» и цифровую психологию.
-            </p>
-          </details>
-          <details>
-            <summary>Сколько длится встреча и сколько она стоит?</summary>
-            <p>
-              Это зависит от формата. Напишите мне, и до записи мы обсудим, сколько времени выделить
-              и сколько будет стоить встреча.
-            </p>
-          </details>
-          <details>
-            <summary>Можно сначала задать вопрос?</summary>
-            <p>
-              Конечно. Напишите мне в Telegram, WhatsApp или MAX. Делиться подробностями в переписке
-              необязательно.
-            </p>
-          </details>
+          {items.map(({ question, answer }) => (
+            <details key={question}>
+              <summary>{question}</summary>
+              <p>{answer}</p>
+            </details>
+          ))}
         </div>
       </div>
     </section>

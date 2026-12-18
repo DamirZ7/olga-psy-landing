@@ -1,22 +1,13 @@
-import { contact } from '@/lib/contact';
-import { site } from '@/lib/metadata';
+import { schemaGraph } from '@/lib/schema';
+import type { Page } from '@/lib/metadata';
 
-export default function StructuredData() {
-  const person = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Ольга Жалтырова',
-    jobTitle: 'Психолог-консультант',
-    url: site,
-    image: site + '/images/logo_3.jpg',
-    telephone: contact.phone,
-    email: contact.email,
-    sameAs: [contact.channel, contact.telegram, contact.max],
-  };
+export default function StructuredData({ page }: { page: Page }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schemaGraph(page)).replace(/</g, '\\u003c'),
+      }}
     />
   );
 }

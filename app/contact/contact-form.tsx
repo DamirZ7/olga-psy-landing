@@ -1,6 +1,7 @@
 'use client';
 import { useState, type FormEvent } from 'react';
 import { Send } from 'lucide-react';
+import { recordSubmission } from '@/lib/referrals';
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
@@ -20,12 +21,14 @@ export function ContactForm() {
       if (!response.ok || !(await response.json()).success) throw new Error();
       form.reset();
       setStatus('success');
+      recordSubmission();
     } catch {
       setStatus('error');
     }
   }
   return (
     <form
+      className="ym-hide-content"
       method="post"
       action="/api/contact"
       onSubmit={submit}
@@ -38,6 +41,7 @@ export function ContactForm() {
         <label>
           Имя
           <input
+            className="ym-disable-keys"
             name="name"
             id="name"
             required
@@ -48,6 +52,7 @@ export function ContactForm() {
         <label>
           Электронная почта
           <input
+            className="ym-disable-keys"
             name="email"
             id="email"
             required
@@ -59,6 +64,7 @@ export function ContactForm() {
         <label>
           Телефон (необязательно)
           <input
+            className="ym-disable-keys"
             id="phone"
             name="phone"
             type="tel"
@@ -69,6 +75,7 @@ export function ContactForm() {
         <label>
           Сообщение
           <textarea
+            className="ym-disable-keys"
             id="message"
             name="message"
             rows={4}

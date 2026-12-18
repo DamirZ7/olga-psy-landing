@@ -1,6 +1,8 @@
 import { Header } from '@/components/layout/header';
 import { CalendarDays } from 'lucide-react';
+import { preload } from 'react-dom';
 export function HeroSection() {
+  preload('/images/meadow.webp', { as: 'image', fetchPriority: 'high' });
   return (
     <section className="hero">
       <div className="wrap">
